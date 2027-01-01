@@ -43,7 +43,7 @@ a { color: inherit; text-decoration-color: var(--rosa); text-decoration-thicknes
 
 /* Cabecera */
 .cabecera { display: flex; align-items: center; justify-content: space-between; padding-block: 24px; }
-.cabecera img { width: 138px; height: auto; }
+.cabecera .logo { display: block; width: 138px; height: auto; }
 .cabecera a { display: block; }
 /* Selector de idioma: se abre y se cierra sin JavaScript (popover) */
 .idiomas button { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; font-size: 1rem; }
