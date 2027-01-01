@@ -4,6 +4,11 @@
 @font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("fonts/inter-500.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/inter-600.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("fonts/inter-700.woff2") format("woff2"); }
+/* Letra cirílica: solo se descarga si la página la usa */
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/inter-400-cirilico.woff2") format("woff2"); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("fonts/inter-500-cirilico.woff2") format("woff2"); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/inter-600-cirilico.woff2") format("woff2"); unicode-range: U+0400-045F, U+2116; }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("fonts/inter-700-cirilico.woff2") format("woff2"); unicode-range: U+0400-045F, U+2116; }
 
 :root {
   color-scheme: light;
@@ -71,6 +76,8 @@ html:is(:lang(ja), :lang(ko), :lang(zh)) .matasellos b { font-size: calc(var(--t
 html:is(:lang(ja), :lang(ko), :lang(zh)) .gran-sello h2 { max-width: 11em; font-size: clamp(2rem, 4.4vw, 3.75rem); }
 html:is(:lang(ja), :lang(ko), :lang(zh)) .datos dt { text-wrap: balance; }
 @media (min-width: 900px) { html:is(:lang(ja), :lang(ko), :lang(zh)) .portada h1 { font-size: clamp(2.5rem, 4.7vw, 4.25rem); } }
+/* Plus Jakarta Sans no tiene cirílico: en ruso los títulos van en Inter */
+:lang(ru) { --letra-titulos: "Inter", system-ui, sans-serif; }
 html:lang(ja) { word-break: auto-phrase; line-break: strict; }
 html:lang(ja) .postal { word-break: normal; }
 html:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
@@ -223,6 +230,8 @@ html:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 /* Páginas de texto: sin animaciones, para encontrar la respuesta rápido */
 .pagina { max-width: 760px; margin: 0; padding-block: clamp(32px, 6vw, 80px) var(--seccion); }
 .pagina h1 { font-size: clamp(2.25rem, 6vw, 4rem); }
+/* «конфиденциальности» tiene que caber en los móviles más estrechos */
+html:lang(ru) .pagina h1 { font-size: clamp(1.5rem, 7.8vw, 3.5rem); }
 .fecha-texto { margin-top: 16px; color: var(--tinta-suave); }
 .resumen { margin-top: 32px; padding: clamp(20px, 3vw, 32px); background: var(--arena); font-size: 1.125rem; }
 .resumen p + p { margin-top: 12px; }
