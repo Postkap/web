@@ -99,6 +99,8 @@ html:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 .pie .fecha { font-weight: 600; font-size: max(12px, calc(11 * var(--u))); letter-spacing: 0.1em; }
 .pie .lugar { font-weight: 700; font-size: calc(28 * var(--u)); letter-spacing: -0.02em; line-height: 1.2; }
 .detras { background: var(--papel); transform: rotateY(180deg); }
+/* Gesto de la portada: se inclina hacia el mismo lado al que luego gira */
+.asoma .delante { transform: rotateY(-24deg); }
 .girada .delante { transform: rotateY(-180deg); }
 .girada .detras { transform: rotateY(0deg); }
 

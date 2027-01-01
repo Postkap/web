@@ -3,12 +3,33 @@ const reducir = matchMedia("(prefers-reduced-motion: reduce)");
 
 // 1. Girar las postales. "girada" significa que se ve el mensaje.
 function girar(postal) {
+  postal.classList.remove("asoma");
   const pista = postal.closest(".marco").parentElement.querySelector(".pista");
   const girada = postal.classList.toggle("girada");
   postal.setAttribute("aria-label", girada ? postal.dataset.dorso : postal.dataset.foto);
   pista.textContent = girada ? pista.dataset.foto : pista.dataset.dorso;
 }
 document.querySelectorAll(".postal").forEach((p) => p.addEventListener("click", () => girar(p)));
+
+// La postal de la portada se inclina una sola vez, cuando ya se ve, para mostrar que se puede girar.
+// Es una transición: si la tocan a medias, el giro sigue desde donde está.
+const portada = document.querySelector(".portada .postal");
+if (portada && !reducir.matches) {
+  let tocada = false;
+  portada.addEventListener("click", () => { tocada = true; }, { once: true });
+  const foto = portada.querySelector("img");
+  const vista = new IntersectionObserver(async ([entrada]) => {
+    if (!entrada.isIntersecting) return;
+    vista.disconnect();
+    await foto.decode().catch(() => {});
+    setTimeout(() => {
+      if (tocada || document.hidden) return;
+      portada.classList.add("asoma");
+      setTimeout(() => portada.classList.remove("asoma"), 520);
+    }, 1100);
+  }, { threshold: 0.6 });
+  vista.observe(portada);
+}
 
 // 2. Sonido. Nunca suena solo; la onda sigue el tiempo real del audio y solo suena una postal a la vez.
 const audios = document.querySelectorAll(".sonido audio");
