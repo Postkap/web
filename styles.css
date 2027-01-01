@@ -206,10 +206,10 @@ html:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 .gran-sello h2 { max-width: 13ch; font-size: clamp(2.5rem, 7vw, 6rem); letter-spacing: -0.035em; line-height: 1; }
 .gran-sello p { margin-top: 28px; max-width: 40ch; font-weight: 600; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
 /* El sello ocupa el hueco de la derecha; en el móvil no hay hueco y no se muestra */
-.gran-sello img { display: none; }
+.sello-vivo { display: none; }
 @media (min-width: 760px) {
   .gran-sello { display: flex; align-items: center; justify-content: space-between; gap: clamp(32px, 5vw, 80px); }
-  .gran-sello img { display: block; flex: none; width: clamp(150px, 20vw, 280px); }
+  .sello-vivo { display: block; flex: none; width: clamp(150px, 20vw, 280px); height: auto; }
 }
 
 /* Pie */

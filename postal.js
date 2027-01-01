@@ -79,3 +79,33 @@ opciones.addEventListener("change", (e) => {
   const desde = reducir.matches ? { opacity: 0 } : { opacity: 0, transform: "rotate(4deg) scale(1.12)" };
   puesto.animate([desde, {}], { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
 });
+
+// 4. Las ondas del sello del final se mueven como un sonido tranquilo, solo mientras se ven.
+// Parten siempre de la forma exacta del logo.
+const selloVivo = document.querySelector(".sello-vivo");
+if (selloVivo) {
+  const barras = [...selloVivo.querySelectorAll("line")].map((linea) => ({ linea, mitad: (linea.y2.baseVal.value - linea.y1.baseVal.value) / 2 }));
+  let cuadro = 0, inicio = 0;
+  function altura(escala) {
+    barras.forEach(({ linea, mitad }, i) => {
+      const m = mitad * escala(i);
+      linea.setAttribute("y1", (60 - m).toFixed(2));
+      linea.setAttribute("y2", (60 + m).toFixed(2));
+    });
+  }
+  function mover(ahora) {
+    inicio ||= ahora;
+    const s = (ahora - inicio) / 1000, fuerza = Math.min(s / 0.8, 1);
+    altura((i) => 1 + fuerza * (0.26 * Math.sin(s * 4.2 - i * 0.9) + 0.14 * Math.sin(s * 6.7 + i * 1.7) - 0.14));
+    cuadro = requestAnimationFrame(mover);
+  }
+  let visible = false;
+  function decidir() {
+    cancelAnimationFrame(cuadro);
+    inicio = 0;
+    altura(() => 1);
+    if (visible && !reducir.matches) cuadro = requestAnimationFrame(mover);
+  }
+  new IntersectionObserver(([entrada]) => { visible = entrada.isIntersecting; decidir(); }).observe(selloVivo);
+  reducir.addEventListener("change", decidir);
+}
