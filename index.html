@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preload" href="fonts/jakarta-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=4">
-  <script src="postal.js?v=3" defer></script>
+  <script src="postal.js?v=4" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Skip to content</a>
@@ -66,7 +66,7 @@
             </span>
           </button>
         </div>
-        <div class="sonido">
+        <div class="sonido" data-segundos="15">
           <button class="play" type="button" aria-label="Play the sound of the sea" data-escuchar="Play the sound of the sea" data-pausar="Pause the sound">
             <svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
             <svg class="pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
@@ -107,6 +107,15 @@
               </span>
             </button>
           </div>
+          <div class="sonido" data-segundos="8">
+          <button class="play" type="button" aria-label="Play the sound of the puppy" data-escuchar="Play the sound of the puppy" data-pausar="Pause the sound">
+            <svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+            <svg class="pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+          <div class="onda"><svg class="base" viewBox="0 0 320 40" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="12.8" width="3" height="14.4" rx="1.5"/><rect x="10" y="6.2" width="3" height="27.7" rx="1.5"/><rect x="18" y="6.2" width="3" height="27.7" rx="1.5"/><rect x="26" y="13.9" width="3" height="12.1" rx="1.5"/><rect x="34" y="15.2" width="3" height="9.6" rx="1.5"/><rect x="42" y="8.7" width="3" height="22.7" rx="1.5"/><rect x="50" y="1.0" width="3" height="38" rx="1.5"/><rect x="58" y="7.4" width="3" height="25.1" rx="1.5"/><rect x="66" y="17.9" width="3" height="4.2" rx="1.5"/><rect x="74" y="17.8" width="3" height="4.5" rx="1.5"/><rect x="82" y="17.9" width="3" height="4.1" rx="1.5"/><rect x="90" y="17.0" width="3" height="6" rx="1.5"/><rect x="98" y="15.3" width="3" height="9.3" rx="1.5"/><rect x="106" y="11.3" width="3" height="17.5" rx="1.5"/><rect x="114" y="8.3" width="3" height="23.3" rx="1.5"/><rect x="122" y="17.5" width="3" height="5" rx="1.5"/><rect x="130" y="17.8" width="3" height="4.4" rx="1.5"/><rect x="138" y="16.3" width="3" height="7.5" rx="1.5"/><rect x="146" y="10.0" width="3" height="20" rx="1.5"/><rect x="154" y="3.4" width="3" height="33.3" rx="1.5"/><rect x="162" y="11.0" width="3" height="18" rx="1.5"/><rect x="170" y="10.3" width="3" height="19.5" rx="1.5"/><rect x="178" y="17.9" width="3" height="4.1" rx="1.5"/><rect x="186" y="16.8" width="3" height="6.4" rx="1.5"/><rect x="194" y="2.6" width="3" height="34.8" rx="1.5"/><rect x="202" y="9.5" width="3" height="21" rx="1.5"/><rect x="210" y="14.3" width="3" height="11.4" rx="1.5"/><rect x="218" y="17.9" width="3" height="4.1" rx="1.5"/><rect x="226" y="16.4" width="3" height="7.3" rx="1.5"/><rect x="234" y="10.6" width="3" height="18.9" rx="1.5"/><rect x="242" y="2.6" width="3" height="34.8" rx="1.5"/><rect x="250" y="1.4" width="3" height="37.2" rx="1.5"/><rect x="258" y="1.4" width="3" height="37.2" rx="1.5"/><rect x="266" y="16.6" width="3" height="6.9" rx="1.5"/><rect x="274" y="13.0" width="3" height="14" rx="1.5"/><rect x="282" y="13.0" width="3" height="14" rx="1.5"/><rect x="290" y="9.2" width="3" height="21.6" rx="1.5"/><rect x="298" y="17.9" width="3" height="4.3" rx="1.5"/><rect x="306" y="17.9" width="3" height="4.1" rx="1.5"/><rect x="314" y="17.9" width="3" height="4.1" rx="1.5"/></svg><svg class="hecho" viewBox="0 0 320 40" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="12.8" width="3" height="14.4" rx="1.5"/><rect x="10" y="6.2" width="3" height="27.7" rx="1.5"/><rect x="18" y="6.2" width="3" height="27.7" rx="1.5"/><rect x="26" y="13.9" width="3" height="12.1" rx="1.5"/><rect x="34" y="15.2" width="3" height="9.6" rx="1.5"/><rect x="42" y="8.7" width="3" height="22.7" rx="1.5"/><rect x="50" y="1.0" width="3" height="38" rx="1.5"/><rect x="58" y="7.4" width="3" height="25.1" rx="1.5"/><rect x="66" y="17.9" width="3" height="4.2" rx="1.5"/><rect x="74" y="17.8" width="3" height="4.5" rx="1.5"/><rect x="82" y="17.9" width="3" height="4.1" rx="1.5"/><rect x="90" y="17.0" width="3" height="6" rx="1.5"/><rect x="98" y="15.3" width="3" height="9.3" rx="1.5"/><rect x="106" y="11.3" width="3" height="17.5" rx="1.5"/><rect x="114" y="8.3" width="3" height="23.3" rx="1.5"/><rect x="122" y="17.5" width="3" height="5" rx="1.5"/><rect x="130" y="17.8" width="3" height="4.4" rx="1.5"/><rect x="138" y="16.3" width="3" height="7.5" rx="1.5"/><rect x="146" y="10.0" width="3" height="20" rx="1.5"/><rect x="154" y="3.4" width="3" height="33.3" rx="1.5"/><rect x="162" y="11.0" width="3" height="18" rx="1.5"/><rect x="170" y="10.3" width="3" height="19.5" rx="1.5"/><rect x="178" y="17.9" width="3" height="4.1" rx="1.5"/><rect x="186" y="16.8" width="3" height="6.4" rx="1.5"/><rect x="194" y="2.6" width="3" height="34.8" rx="1.5"/><rect x="202" y="9.5" width="3" height="21" rx="1.5"/><rect x="210" y="14.3" width="3" height="11.4" rx="1.5"/><rect x="218" y="17.9" width="3" height="4.1" rx="1.5"/><rect x="226" y="16.4" width="3" height="7.3" rx="1.5"/><rect x="234" y="10.6" width="3" height="18.9" rx="1.5"/><rect x="242" y="2.6" width="3" height="34.8" rx="1.5"/><rect x="250" y="1.4" width="3" height="37.2" rx="1.5"/><rect x="258" y="1.4" width="3" height="37.2" rx="1.5"/><rect x="266" y="16.6" width="3" height="6.9" rx="1.5"/><rect x="274" y="13.0" width="3" height="14" rx="1.5"/><rect x="282" y="13.0" width="3" height="14" rx="1.5"/><rect x="290" y="9.2" width="3" height="21.6" rx="1.5"/><rect x="298" y="17.9" width="3" height="4.3" rx="1.5"/><rect x="306" y="17.9" width="3" height="4.1" rx="1.5"/><rect x="314" y="17.9" width="3" height="4.1" rx="1.5"/></svg></div>
+          <span class="tiempo" aria-hidden="true">0:08</span>
+          <audio src="audio/cachorro.m4a" preload="none"></audio>
+        </div>
           <p class="pista" data-dorso="Tap the postcard to read the message" data-foto="Tap the postcard to see the photo">Tap the postcard to see the photo</p>
         </div>
         <div>
