@@ -16,7 +16,7 @@ const boton = reproductor.querySelector(".play");
 const hecho = reproductor.querySelector(".hecho");
 const tiempo = reproductor.querySelector(".tiempo");
 const audio = reproductor.querySelector("audio");
-const DURACION = 10;
+const DURACION = 15;
 
 function pintar() {
   const total = audio.duration || DURACION;
