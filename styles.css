@@ -120,7 +120,9 @@ a { color: inherit; text-decoration-color: var(--rosa); text-decoration-thicknes
 .sellos { background: var(--arena); }
 .sellos .ancho { display: grid; gap: 40px; padding-block: var(--seccion); align-items: center; }
 .sellos .texto { margin-top: 20px; max-width: 46ch; }
-.tarjeta { --u: calc(100cqi / 345); display: flex; flex-direction: column; gap: calc(22 * var(--u)); aspect-ratio: 4 / 5; padding: calc(20 * var(--u)); background: var(--papel); box-shadow: 0 8px 28px rgb(46 36 32 / 0.14); font-weight: 500; font-size: calc(21 * var(--u)); line-height: 1.43; }
+.postal.vertical { aspect-ratio: 4 / 5; }
+.sellos .pista { color: #6B5B53; }
+.tarjeta { display: flex; flex-direction: column; gap: calc(22 * var(--u)); padding: calc(20 * var(--u)); background: var(--papel); font-weight: 500; font-size: calc(21 * var(--u)); line-height: 1.43; }
 .tarjeta .arriba { display: flex; justify-content: space-between; align-items: flex-start; }
 .tarjeta .sello { width: calc(76 * var(--u)); }
 .tarjeta .matasellos { --t: calc(92 * var(--u)); }

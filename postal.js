@@ -1,14 +1,14 @@
-// Postal de la portada: se gira al tocarla, suena al pulsar play y cambia de sello.
+// Las postales se giran al tocarlas; la de la portada suena y a la del cachorro se le cambia el sello.
 const reducir = matchMedia("(prefers-reduced-motion: reduce)");
 
-// 1. Girar la postal
-const postal = document.querySelector(".postal");
-const pista = document.querySelector(".pista");
-postal.addEventListener("click", () => {
+// 1. Girar las postales. "girada" significa que se ve el mensaje.
+function girar(postal) {
+  const pista = postal.closest(".marco").parentElement.querySelector(".pista");
   const girada = postal.classList.toggle("girada");
   postal.setAttribute("aria-label", girada ? postal.dataset.dorso : postal.dataset.foto);
   pista.textContent = girada ? pista.dataset.foto : pista.dataset.dorso;
-});
+}
+document.querySelectorAll(".postal").forEach((p) => p.addEventListener("click", () => girar(p)));
 
 // 2. Sonido. Nunca suena solo; la onda sigue el tiempo real del audio.
 const reproductor = document.querySelector(".sonido");
@@ -49,6 +49,9 @@ opciones.addEventListener("pointerdown", () => { conTeclado = false; });
 opciones.addEventListener("change", (e) => {
   puesto.src = e.target.parentElement.querySelector("img").src;
   puesto.getAnimations().forEach((a) => a.cancel());
+  // Si se está viendo la foto, la postal vuelve al mensaje para enseñar el sello nuevo
+  const postal = puesto.closest(".postal");
+  if (!postal.classList.contains("girada")) return girar(postal);
   if (conTeclado) return;
   const desde = reducir.matches ? { opacity: 0 } : { opacity: 0, transform: "rotate(4deg) scale(1.12)" };
   puesto.animate([desde, {}], { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
