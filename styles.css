@@ -1,0 +1,212 @@
+/* Postkap: estilos de la web. Colores y letras, los mismos de la app. */
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; font-display: swap; src: url("fonts/jakarta-800.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("fonts/inter-500.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("fonts/inter-700.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --tinta: #2E2420;
+  --tinta-suave: #7A6A62;
+  --fondo: #FFF8F3;
+  --arena: #F7E6DB;
+  --papel: #FFFDFA;
+  --borde: #EDD8CB;
+  --rosa: #FF3D7F;
+  --atardecer: linear-gradient(135deg, #FF8A3D 0%, #FF3D7F 100%);
+  --letra-titulos: "Plus Jakarta Sans", system-ui, sans-serif;
+  --letra-textos: "Inter", system-ui, sans-serif;
+  /* Movimiento: entradas con ease-out; el giro usa la misma curva y duración que la app */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --margen: clamp(20px, 5vw, 72px);
+  --seccion: clamp(72px, 11vw, 152px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 400 1.0625rem/1.6 var(--letra-textos); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+h1, h2 { font-family: var(--letra-titulos); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.saltar { position: absolute; left: 12px; top: -80px; z-index: 5; padding: 10px 16px; background: var(--tinta); color: var(--papel); }
+.saltar:focus { top: 12px; }
+.ancho { max-width: 1320px; margin-inline: auto; padding-inline: var(--margen); }
+
+/* Cabecera */
+.cabecera { display: flex; align-items: center; justify-content: space-between; padding-block: 24px; }
+.cabecera img { width: 138px; height: auto; }
+.cabecera a { display: block; }
+.cabecera .idioma { padding: 10px 0; font-weight: 600; font-size: 1rem; }
+
+/* Portada */
+.portada { display: grid; gap: 32px; padding-top: clamp(16px, 4vw, 56px); }
+.portada h1 { font-size: clamp(2.75rem, 11.5vw, 4rem); letter-spacing: -0.035em; line-height: 0.98; }
+.entrada { margin-top: 20px; max-width: 30ch; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.45; }
+.pronto { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-weight: 600; }
+.pronto img { width: 26px; }
+@media (min-width: 900px) {
+  .portada { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 5vw, 88px); align-items: center; }
+  .portada h1 { font-size: clamp(3.5rem, 6vw, 5.5rem); }
+  .pronto { margin-top: 36px; }
+}
+
+/* La postal. --u es un punto de la app: la postal mide 345 de ancho y todo crece con ella. */
+.marco { container-type: inline-size; }
+.postal { --u: calc(100cqi / 345); position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; text-align: left; perspective: 1400px; }
+.cara { position: absolute; inset: 0; display: block; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 8px 28px rgb(46 36 32 / 0.2); transition: transform 450ms var(--ease-in-out); }
+.cara img { width: 100%; height: 100%; object-fit: cover; }
+.delante::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, rgb(0 0 0 / 0.62), transparent); }
+.pie { position: absolute; z-index: 1; left: calc(16 * var(--u)); bottom: calc(12 * var(--u)); color: #fff; }
+.pie span { display: block; }
+.pie .fecha { font-weight: 600; font-size: max(12px, calc(11 * var(--u))); letter-spacing: 0.1em; }
+.pie .lugar { font-weight: 700; font-size: calc(28 * var(--u)); letter-spacing: -0.02em; line-height: 1.2; }
+.detras { background: var(--papel); transform: rotateY(180deg); }
+.girada .delante { transform: rotateY(-180deg); }
+.girada .detras { transform: rotateY(0deg); }
+
+.dorso-h { display: flex; gap: calc(14 * var(--u)); height: 100%; padding: calc(16 * var(--u)); }
+.escrito { display: flex; flex: 1; flex-direction: column; justify-content: space-between; padding-right: calc(14 * var(--u)); border-right: 1.5px solid var(--borde); font-weight: 500; font-size: calc(15 * var(--u)); line-height: 1.4; }
+.firma { font-weight: 700; font-size: calc(16 * var(--u)); }
+.franqueo { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; width: calc(96 * var(--u)); }
+.cara .sello, .tarjeta .sello { width: calc(58 * var(--u)); height: auto; transform: rotate(4deg); filter: drop-shadow(0 0.5px 1.5px rgb(46 36 32 / 0.4)); }
+.matasellos { --t: calc(74 * var(--u)); position: relative; display: block; width: var(--t); height: var(--t); margin-right: calc(8 * var(--u)); }
+.matasellos svg { position: absolute; left: 70%; top: 29%; width: 100%; height: 42%; }
+.matasellos > span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: max(1.5px, calc(2 * var(--u))) solid var(--tinta); border-radius: 50%; background: var(--papel); transform: rotate(-10deg); font-weight: 700; font-size: calc(var(--t) * 0.11); line-height: 1.35; letter-spacing: 0.1em; }
+.matasellos b { font-size: calc(var(--t) * 0.2); line-height: 1.15; letter-spacing: 0; }
+
+/* Sonido: play redondo y onda, como en la app */
+.sonido { display: flex; align-items: center; gap: 16px; margin-top: 12px; padding: 12px 18px 12px 12px; background: #fff; }
+.play { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--rosa); transition: transform 160ms var(--ease-out); }
+.play:active { transform: scale(0.95); }
+.play svg { width: 24px; height: 24px; fill: var(--tinta); }
+.play .pausa, .sonando .play .tri { display: none; }
+.sonando .play .pausa { display: block; }
+.onda { position: relative; flex: 1; height: 40px; min-width: 0; }
+.onda svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.onda .base { fill: #F3BFCB; }
+.onda .hecho { fill: var(--rosa); clip-path: inset(0 100% 0 0); }
+.tiempo { font-weight: 600; font-variant-numeric: tabular-nums; }
+.pista { margin-top: 12px; text-align: center; font-size: 0.9375rem; color: var(--tinta-suave); }
+/* La postal llega una vez, sin ocultarse nunca: así la foto se ve desde el primer momento */
+.llega { animation: llega 700ms var(--ease-out) both; }
+@keyframes llega { from { transform: translateY(28px); } }
+
+/* Qué lleva */
+.lleva { display: grid; gap: 48px; padding-block: var(--seccion); align-items: center; }
+.movil { width: min(300px, 74vw); margin-inline: auto; }
+.datos { margin-top: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--borde); }
+.datos > div { padding-block: 22px; border-top: 1px solid var(--borde); }
+.datos dt { font-weight: 700; font-size: 1.25rem; line-height: 1.3; }
+.datos dd { margin-top: 4px; max-width: 52ch; }
+@media (min-width: 900px) {
+  .lleva { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(48px, 8vw, 128px); }
+  .lleva.reves { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .lleva.reves .movil { order: -1; }
+  .movil { width: 340px; }
+  .datos > div { display: grid; grid-template-columns: 11rem 1fr; gap: 24px; }
+  .datos dd { margin-top: 0; }
+}
+
+/* Sellos */
+.sellos { background: var(--arena); }
+.sellos .ancho { display: grid; gap: 40px; padding-block: var(--seccion); align-items: center; }
+.sellos .texto { margin-top: 20px; max-width: 46ch; }
+.tarjeta { --u: calc(100cqi / 345); display: flex; flex-direction: column; gap: calc(22 * var(--u)); aspect-ratio: 4 / 5; padding: calc(20 * var(--u)); background: var(--papel); box-shadow: 0 8px 28px rgb(46 36 32 / 0.14); font-weight: 500; font-size: calc(21 * var(--u)); line-height: 1.43; }
+.tarjeta .arriba { display: flex; justify-content: space-between; align-items: flex-start; }
+.tarjeta .sello { width: calc(76 * var(--u)); }
+.tarjeta .matasellos { --t: calc(92 * var(--u)); }
+.tarjeta .firma { font-size: calc(18 * var(--u)); }
+.opciones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 28px; }
+.opciones label { position: relative; display: grid; place-items: center; padding: 8px; cursor: pointer; }
+.opciones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opciones img { transition: transform 160ms var(--ease-out); filter: drop-shadow(0 0.5px 1.5px rgb(46 36 32 / 0.4)); }
+.opciones label:active img { transform: scale(0.96); }
+.opciones label:has(:checked) { box-shadow: inset 0 0 0 2px var(--rosa); background: var(--papel); }
+.opciones label:has(:focus-visible) { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.nota { margin-top: 20px; font-size: 0.9375rem; color: #6B5B53; }
+@media (min-width: 900px) {
+  .sellos .ancho { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(56px, 9vw, 144px); }
+  .opciones { max-width: 520px; gap: 12px; }
+}
+
+/* Mosaico: dos medidas de postal que siempre cuadran, como en la app */
+.dias { padding-block: var(--seccion); }
+.dias h2 { max-width: 17ch; }
+.mosaico { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: clamp(28px, 4vw, 56px); }
+.columna { display: grid; gap: 8px; align-content: start; }
+.foto { position: relative; container-type: inline-size; overflow: hidden; }
+.foto img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.foto.alta img { aspect-ratio: 4 / 5; }
+.foto::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgb(0 0 0 / 0.62), transparent); }
+.foto figcaption { position: absolute; z-index: 1; left: 14px; right: 10px; bottom: 10px; color: #fff; font-weight: 700; font-size: clamp(1rem, 8cqi, 1.375rem); line-height: 1.25; }
+.foto figcaption span { display: block; font-weight: 600; font-size: 0.8125rem; }
+@media (min-width: 900px) { .mosaico { grid-template-columns: repeat(4, 1fr); } .mosaico, .columna { gap: 10px; } }
+
+/* Cierre: un sello gigante */
+.cierre { margin-bottom: var(--seccion); }
+.gran-sello {
+  padding: clamp(56px, 10vw, 136px) clamp(28px, 7vw, 104px);
+  background: var(--atardecer);
+  --o: #0000 10px, #000 10.5px;
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, var(--o)) 0 0 / 44px 11px round no-repeat,
+    radial-gradient(circle at 50% 100%, var(--o)) 0 100% / 44px 11px round no-repeat,
+    radial-gradient(circle at 0 50%, var(--o)) 0 0 / 11px 44px no-repeat round,
+    radial-gradient(circle at 100% 50%, var(--o)) 100% 0 / 11px 44px no-repeat round,
+    linear-gradient(#000 0 0) center / calc(100% - 20px) calc(100% - 20px) no-repeat;
+  mask:
+    radial-gradient(circle at 50% 0, var(--o)) 0 0 / 44px 11px round no-repeat,
+    radial-gradient(circle at 50% 100%, var(--o)) 0 100% / 44px 11px round no-repeat,
+    radial-gradient(circle at 0 50%, var(--o)) 0 0 / 11px 44px no-repeat round,
+    radial-gradient(circle at 100% 50%, var(--o)) 100% 0 / 11px 44px no-repeat round,
+    linear-gradient(#000 0 0) center / calc(100% - 20px) calc(100% - 20px) no-repeat;
+}
+.gran-sello h2 { max-width: 13ch; font-size: clamp(2.5rem, 7vw, 6rem); letter-spacing: -0.035em; line-height: 1; }
+.gran-sello p { margin-top: 28px; max-width: 40ch; font-weight: 600; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
+
+/* Pie */
+.fin { border-top: 1px solid var(--borde); }
+.fin .ancho { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; padding-block: 36px 48px; font-size: 0.9375rem; }
+.fin ul { display: flex; flex-wrap: wrap; gap: 4px 28px; list-style: none; }
+.fin a { display: inline-block; padding-block: 8px; text-decoration: none; }
+.fin a[aria-current] { font-weight: 700; }
+
+/* Páginas de texto: sin animaciones, para encontrar la respuesta rápido */
+.pagina { max-width: 760px; margin: 0; padding-block: clamp(32px, 6vw, 80px) var(--seccion); }
+.pagina h1 { font-size: clamp(2.25rem, 6vw, 4rem); }
+.fecha-texto { margin-top: 16px; color: var(--tinta-suave); }
+.resumen { margin-top: 32px; padding: clamp(20px, 3vw, 32px); background: var(--arena); font-size: 1.125rem; }
+.resumen p + p { margin-top: 12px; }
+.pagina h2 { margin-top: 56px; font-size: clamp(1.5rem, 2.6vw, 1.875rem); line-height: 1.2; }
+.pagina h3 { margin-top: 28px; font-weight: 700; font-size: 1.125rem; }
+.pagina > p, .pagina > ul, .pagina > ol { margin-top: 14px; max-width: 68ch; }
+.pagina > ul, .pagina > ol { padding-left: 1.25em; }
+.pagina li + li { margin-top: 8px; }
+.pagina li::marker { color: var(--tinta-suave); }
+.correo { display: inline-block; margin-top: 8px; font: 800 clamp(1.5rem, 6vw, 2.25rem)/1.2 var(--letra-titulos); letter-spacing: -0.02em; }
+
+@media (hover: hover) and (pointer: fine) {
+  .play:hover { transform: scale(1.04); }
+  .play:hover:active { transform: scale(0.95); }
+  .opciones label:hover img { transform: translateY(-2px); }
+  .fin a:hover, .cabecera .idioma:hover { text-decoration: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; }
+  a:hover { text-decoration-thickness: 3px; }
+}
+
+/* Reducir movimiento: la postal cambia de cara con un fundido, igual que en la app */
+@media (prefers-reduced-motion: reduce) {
+  .llega { animation: none; }
+  .cara, .girada .delante, .girada .detras { transform: none; transition: opacity 200ms ease; }
+  .detras, .girada .delante { opacity: 0; }
+  .girada .detras { opacity: 1; }
+  .play, .opciones img { transition: none; }
+}
